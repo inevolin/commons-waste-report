@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commons-waste"
+version = "0.1.0"
+description = "Behavioral context-waste checks for public CC0 coding-agent traces from commontraces.org."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Ilja Nevolin", email = "53948000+inevolin@users.noreply.github.com"}
+]
+dependencies = [
+  "tiktoken>=0.7",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+commons-waste = "commons_waste.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
