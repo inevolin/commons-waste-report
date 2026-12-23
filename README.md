@@ -9,9 +9,9 @@ Behavioral context-waste checks for public CC0 coding-agent traces from [commont
 1. **Oversized tool outputs hit 49.5% of sessions** (44.4% after batch deduplication) and make up **22.8% of all carried context** (23.3% deduplicated).
 2. **Long runs carry most of the waste:** 90.2% of all carried context happens in turns above 100k estimated tokens (90.9% deduplicated), while the median session has 0.0% above 100k.
 3. **Tool errors happen in 44.6% of sessions** (4.7% of all tool results), and **36.5% of sessions hit a retry loop** (36.1% deduplicated).
-4. **Duplicate exact tool calls occur in 19.6% of sessions** (3.1% of all calls, 13.7% on \`openclaw\`), and mid-session model switches appear in 3.5% of sessions.
+4. **Duplicate exact tool calls occur in 19.6% of sessions** (3.1% of all calls, 13.7% on `openclaw`), and mid-session model switches appear in 3.5% of sessions.
 
-The snapshot has 1,995 traces (1,760 after capping batch clusters of 5+ at 3 each), 12 models with 30+ non-batch traces, and 39 \`claude-opus-5-6\` traces.
+The snapshot has 1,995 traces (1,760 after capping batch clusters of 5+ at 3 each), 12 models with 30+ non-batch traces, and 39 `claude-opus-5-6` traces.
 
 For billing and cache checks on your own local Claude Code logs, see [Claude Code usage anti-patterns & best-practices](https://github.com/inevolin/claude-code-usage-analysis).
 
