@@ -478,9 +478,12 @@ def render_markdown_report(report: dict[str, Any]) -> str:
 
     if all_v["by_model_below_threshold_counts"]:
         below_n = len(all_v["by_model_below_threshold_counts"])
+        opus_note = ""
+        if "claude-opus-5-6" in all_v["by_model_below_threshold_counts"]:
+            opus_note = f" (including {bt}claude-opus-5-6{bt} with {lr['opus_5_6_traces']} traces)"
         lines.append(
-            f"Note: {below_n} additional normalized models had fewer than {report['min_model_n']} traces "
-            f"(including {bt}claude-opus-5-6{bt} with {lr['opus_5_6_traces']} traces) and are excluded from model tables until sample size grows."
+            f"Note: {below_n} additional normalized models had fewer than {report['min_model_n']} traces"
+            f"{opus_note} and are excluded from model tables until sample size grows."
         )
         lines.append("")
 
@@ -502,12 +505,20 @@ def render_markdown_report(report: dict[str, Any]) -> str:
     lines.append("")
     lines.append(f"- **Estimated tokens, not billed cost:** {bt}commontraces.org{bt} strips provider {bt}usage{bt} objects, cache tokens, and timestamps. All token counts are estimated with {bt}{report['token_estimator']}{bt}. Billed USD cost is not measured.")
     lines.append("- **Sample bias:** Early public uploads contain automated batch loops and single-trace outliers. Always read the batch-deduplicated column and session medians alongside corpus totals.")
-    lines.append(
-        f"- **Public launch threshold:** Hold public league tables until the corpus reaches at least "
-        f"{lr['target_min_traces']:,} diverse traces (currently {lr['trace_count_all']:,}), "
-        f"at least {lr['target_min_models_at_30']} models with 30+ non-batch traces (currently {lr['models_at_30_non_batch']}), "
-        f"and at least {lr['target_opus_5_6_traces']} Opus 5.6 traces (currently {lr['opus_5_6_traces']})."
-    )
+    if lr.get("ready_for_public_launch"):
+        lines.append(
+            f"- **Public launch threshold met:** the corpus has {lr['trace_count_all']:,} traces "
+            f"(target {lr['target_min_traces']:,}), {lr['models_at_30_non_batch']} models with 30+ non-batch traces "
+            f"(target {lr['target_min_models_at_30']}), and {lr['opus_5_6_traces']} Opus 5.6 traces "
+            f"(target {lr['target_opus_5_6_traces']})."
+        )
+    else:
+        lines.append(
+            f"- **Public launch threshold:** Hold public league tables until the corpus reaches at least "
+            f"{lr['target_min_traces']:,} diverse traces (currently {lr['trace_count_all']:,}), "
+            f"at least {lr['target_min_models_at_30']} models with 30+ non-batch traces (currently {lr['models_at_30_non_batch']}), "
+            f"and at least {lr['target_opus_5_6_traces']} Opus 5.6 traces (currently {lr['opus_5_6_traces']})."
+        )
     lines.append("- **Privacy:** This report contains aggregate counts and percentages only. Zero raw trace text, titles, prompts, tool arguments, or file paths are stored or printed.")
     lines.append("")
     return "\n".join(lines)

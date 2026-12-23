@@ -4,14 +4,16 @@ Behavioral context-waste checks for public CC0 coding-agent traces from [commont
 
 ![Context-waste patterns in public coding-agent traces](figures/hero_waste_overview.png)
 
-## Four One-Line Findings (22 Dec 2026 Snapshot, n=464)
+## Four One-Line Findings (23 Dec 2026 Snapshot, n=1,995)
 
-1. **Oversized tool outputs hit 74.1% of sessions** (66.6% after batch deduplication) and make up **22.8% of all carried context** across remaining turns.
-2. **Context snowballing concentrates waste in long runs:** 83.3% of all carried context happens in turns above 100k estimated tokens (85.9% batch-deduplicated), even though the median session has 0.0% above 100k.
-3. **Tool errors happen in 64.2% of sessions** (5.2% of all tool results), and **52.8% of sessions hit a retry loop** (55.1% batch-deduplicated).
-4. **Duplicate exact tool calls occur in 22.6% of sessions** (2.9% of all calls overall, jumping to 13.7% on `openclaw`), while mid-session model switches appear in 2.2% of sessions.
+1. **Oversized tool outputs hit 49.5% of sessions** (44.4% after batch deduplication) and make up **22.8% of all carried context** (23.3% deduplicated).
+2. **Long runs carry most of the waste:** 90.2% of all carried context happens in turns above 100k estimated tokens (90.9% deduplicated), while the median session has 0.0% above 100k.
+3. **Tool errors happen in 44.6% of sessions** (4.7% of all tool results), and **36.5% of sessions hit a retry loop** (36.1% deduplicated).
+4. **Duplicate exact tool calls occur in 19.6% of sessions** (3.1% of all calls, 13.7% on \`openclaw\`), and mid-session model switches appear in 3.5% of sessions.
 
-> **Early snapshot caveat:** This snapshot has 464 traces (332 after capping batch clusters of 5+ traces at 3 each) and only 8 `claude-opus-5-6` traces. Public league tables and model comparisons should wait until `commontraces.org` reaches 1,000+ diverse traces and 30+ non-batch traces per compared model.
+The snapshot has 1,995 traces (1,760 after capping batch clusters of 5+ at 3 each), 12 models with 30+ non-batch traces, and 39 \`claude-opus-5-6\` traces.
+
+For billing and cache checks on your own local Claude Code logs, see [Claude Code usage anti-patterns & best-practices](https://github.com/inevolin/claude-code-usage-analysis).
 
 ## Quick Start
 
